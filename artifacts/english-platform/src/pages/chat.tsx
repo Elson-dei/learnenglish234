@@ -17,7 +17,7 @@ export default function Chat() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const createConvo = useCreateOpenaiConversation();
-  const { data: history } = useListOpenaiMessages(conversationId || 0, { query: { enabled: !!conversationId } });
+  const { data: history } = useListOpenaiMessages(conversationId || 0);
   const didInit = useRef(false);
 
   useEffect(() => {
