@@ -10,6 +10,7 @@ import Chat from "@/pages/chat";
 import Certificate from "@/pages/certificate";
 import ToeflSimulation from "@/pages/toefl";
 import Grammar from "@/pages/grammar";
+import BookPage from "@/pages/book";
 
 const queryClient = new QueryClient();
 
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/chat" component={Chat} />
       <Route path="/toefl" component={ToeflSimulation} />
       <Route path="/grammar" component={Grammar} />
+      <Route path="/book" component={BookPage} />
       <Route path="/certificate/:type" component={Certificate} />
       <Route component={NotFound} />
     </Switch>
