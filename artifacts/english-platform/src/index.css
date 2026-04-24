@@ -114,3 +114,56 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
 }
+
+/* ── Shimmer text ─────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400% center; }
+  100% { background-position:  400% center; }
+}
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #a5f3fc 20%,
+    #ffffff 35%,
+    #fde68a 50%,
+    #ffffff 65%,
+    #c4b5fd 80%,
+    #ffffff 100%
+  );
+  background-size: 400% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ── Star twinkle ─────────────────────────────────────── */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1.2); }
+}
+@keyframes twinkle2 {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 0.1; transform: scale(0.7); }
+}
+@keyframes float-star {
+  0%   { transform: translateY(0px)   rotate(0deg); }
+  50%  { transform: translateY(-8px)  rotate(180deg); }
+  100% { transform: translateY(0px)   rotate(360deg); }
+}
+
+/* ── Hero glow pulse ──────────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(165,243,252,0.4), 0 0 40px rgba(165,243,252,0.2); }
+  50%       { text-shadow: 0 0 40px rgba(253,230,138,0.6), 0 0 80px rgba(253,230,138,0.3); }
+}
+
+/* ── Card hover lift ──────────────────────────────────── */
+.hover-elevate {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-elevate:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+}

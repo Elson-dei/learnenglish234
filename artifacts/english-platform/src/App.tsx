@@ -9,6 +9,7 @@ import FootballQuiz from "@/pages/football";
 import Chat from "@/pages/chat";
 import Certificate from "@/pages/certificate";
 import ToeflSimulation from "@/pages/toefl";
+import Grammar from "@/pages/grammar";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/football" component={FootballQuiz} />
       <Route path="/chat" component={Chat} />
       <Route path="/toefl" component={ToeflSimulation} />
+      <Route path="/grammar" component={Grammar} />
       <Route path="/certificate/:type" component={Certificate} />
       <Route component={NotFound} />
     </Switch>
