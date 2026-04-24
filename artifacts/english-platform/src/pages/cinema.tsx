@@ -23,7 +23,7 @@ type Movie = {
   backdrop: string;
   cast: { name: string; role: string }[];
   trailer: string;
-  imdb: string;
+  sflix: string;
 };
 
 const MOVIES: Movie[] = [
@@ -43,7 +43,7 @@ const MOVIES: Movie[] = [
       { name: "Maggie Gyllenhaal", role: "Rachel Dawes" },
     ],
     trailer: "https://www.youtube.com/watch?v=EXeTwQWrcwY",
-    imdb: "https://www.imdb.com/title/tt0468569/",
+    sflix: "https://sflix.to/search/The+Dark+Knight",
   },
   {
     id: 2,
@@ -61,7 +61,7 @@ const MOVIES: Movie[] = [
       { name: "Tom Hardy", role: "Eames" },
     ],
     trailer: "https://www.youtube.com/watch?v=YoHD9XEInc0",
-    imdb: "https://www.imdb.com/title/tt1375666/",
+    sflix: "https://sflix.to/search/Inception",
   },
   {
     id: 3,
@@ -79,7 +79,7 @@ const MOVIES: Movie[] = [
       { name: "Michael Caine", role: "Prof. Brand" },
     ],
     trailer: "https://www.youtube.com/watch?v=zSWdZVtXT7E",
-    imdb: "https://www.imdb.com/title/tt0816692/",
+    sflix: "https://sflix.to/search/Interstellar",
   },
   {
     id: 4,
@@ -97,7 +97,7 @@ const MOVIES: Movie[] = [
       { name: "Scarlett Johansson", role: "Natasha Romanoff" },
     ],
     trailer: "https://www.youtube.com/watch?v=TcMBFSGVi1c",
-    imdb: "https://www.imdb.com/title/tt4154796/",
+    sflix: "https://sflix.to/search/Avengers+Endgame",
   },
   {
     id: 5,
@@ -115,7 +115,7 @@ const MOVIES: Movie[] = [
       { name: "William Sadler", role: "Heywood" },
     ],
     trailer: "https://www.youtube.com/watch?v=6hB3S9bIaco",
-    imdb: "https://www.imdb.com/title/tt0111161/",
+    sflix: "https://sflix.to/search/Shawshank+Redemption",
   },
   {
     id: 6,
@@ -133,7 +133,7 @@ const MOVIES: Movie[] = [
       { name: "Kathy Bates", role: "Molly Brown" },
     ],
     trailer: "https://www.youtube.com/watch?v=2e-eXJ6HgkQ",
-    imdb: "https://www.imdb.com/title/tt0120338/",
+    sflix: "https://sflix.to/search/Titanic",
   },
   {
     id: 7,
@@ -151,7 +151,7 @@ const MOVIES: Movie[] = [
       { name: "Diane Keaton", role: "Kay Adams" },
     ],
     trailer: "https://www.youtube.com/watch?v=sY1S34973zA",
-    imdb: "https://www.imdb.com/title/tt0068646/",
+    sflix: "https://sflix.to/search/The+Godfather",
   },
 ];
 
@@ -405,16 +405,16 @@ export default function Cinema() {
                     <Play size={16} /> Watch Trailer
                   </button>
                 </a>
-                <a href={movie.imdb} target="_blank" rel="noopener noreferrer" className="flex-1">
+                <a href={movie.sflix} target="_blank" rel="noopener noreferrer" className="flex-1">
                   <button
                     className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm transition-all hover:opacity-90 active:scale-95"
                     style={{
                       background: "transparent",
-                      color: "#f5c518",
-                      border: "2px solid #f5c518",
+                      color: "#4ade80",
+                      border: "2px solid #4ade80",
                     }}
                   >
-                    <ExternalLink size={16} /> IMDb Page
+                    <ExternalLink size={16} /> Watch Free on SFlix
                   </button>
                 </a>
               </div>
