@@ -167,3 +167,48 @@
   transform: translateY(-4px);
   box-shadow: 0 12px 32px rgba(0,0,0,0.12);
 }
+
+/* ── Fire animations ──────────────────────────────────── */
+@keyframes fire-rise {
+  0%   { transform: translateY(0)    scaleX(1)    opacity(1); opacity: 1; }
+  60%  { transform: translateY(-28px) scaleX(0.75); opacity: 0.7; }
+  100% { transform: translateY(-55px) scaleX(0.4); opacity: 0; }
+}
+@keyframes fire-sway {
+  0%,100% { transform: rotate(-8deg) translateY(0px); }
+  25%     { transform: rotate(6deg)  translateY(-4px); }
+  50%     { transform: rotate(-4deg) translateY(-8px); }
+  75%     { transform: rotate(8deg)  translateY(-4px); }
+}
+@keyframes fire-glow {
+  0%,100% { text-shadow: 0 0 18px #ff6a00, 0 0 36px #ff4500, 0 0 60px #ff2200; color: #ffcc00; }
+  33%     { text-shadow: 0 0 28px #ffaa00, 0 0 55px #ff6a00, 0 0 90px #ff4500; color: #ffee88; }
+  66%     { text-shadow: 0 0 22px #ff4500, 0 0 44px #ff2200, 0 0 70px #cc0000; color: #ffaa00; }
+}
+@keyframes fire-flicker {
+  0%,100% { transform: scaleY(1)    scaleX(1);    filter: brightness(1); }
+  20%     { transform: scaleY(1.08) scaleX(0.94); filter: brightness(1.15); }
+  40%     { transform: scaleY(0.94) scaleX(1.06); filter: brightness(0.9); }
+  60%     { transform: scaleY(1.05) scaleX(0.97); filter: brightness(1.1); }
+  80%     { transform: scaleY(0.97) scaleX(1.03); filter: brightness(0.95); }
+}
+@keyframes ember-float {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-80px) translateX(var(--drift, 10px)) scale(0.3); opacity: 0; }
+}
+.fire-text {
+  animation: fire-glow 2s ease-in-out infinite;
+}
+.fire-card-border {
+  border: 2px solid transparent;
+  background: linear-gradient(#111, #111) padding-box,
+              linear-gradient(135deg, #ff6a00, #ffcc00, #ff2200) border-box;
+  animation: fire-flicker 3s ease-in-out infinite;
+}
+.fire-card-border:hover {
+  background: linear-gradient(#1a0a00, #1a0a00) padding-box,
+              linear-gradient(135deg, #ffcc00, #ff6a00, #ff2200) border-box;
+}
+.ember {
+  animation: ember-float var(--dur, 2s) var(--delay, 0s) ease-out infinite;
+}

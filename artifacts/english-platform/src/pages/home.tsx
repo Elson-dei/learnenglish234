@@ -2,7 +2,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
-import { BookOpen, Trophy, GraduationCap, MessageCircle, BookMarked, Library } from "lucide-react";
+import { BookOpen, Trophy, GraduationCap, MessageCircle, BookMarked, Library, Clapperboard } from "lucide-react";
 
 const STARS = Array.from({ length: 80 }, (_, i) => ({
   id: i,
@@ -69,6 +69,16 @@ export default function Home() {
       gradient: "from-indigo-500 to-violet-600",
       border: "border-indigo-200 hover:border-indigo-400",
       bg: "bg-indigo-50",
+    },
+    {
+      href: "/cinema",
+      icon: <Clapperboard size={32} />,
+      title: "Cineplexx",
+      desc: "Watch 7 top movies & dramas — trailers, cast & direct KissKH links.",
+      gradient: "from-orange-500 to-red-600",
+      border: "border-orange-300 hover:border-red-400",
+      bg: "bg-orange-50",
+      fire: true,
     },
   ];
 
@@ -148,18 +158,45 @@ export default function Home() {
         <div className="max-w-5xl mx-auto mb-20">
           <h2 className="text-3xl font-extrabold text-center mb-3 text-gray-800">Choose Your Activity</h2>
           <p className="text-center text-muted-foreground mb-10">Pick a challenge and start learning today</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-            {features.map((f) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-5">
+            {features.map((f: any) => (
               <Link key={f.href} href={f.href}>
-                <Card className={`hover-elevate cursor-pointer border-2 ${f.border} transition-all h-full group`}>
-                  <CardContent className="p-6 flex flex-col items-center text-center gap-4">
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${f.gradient} flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform`}>
-                      {f.icon}
+                {f.fire ? (
+                  <div className="hover-elevate cursor-pointer rounded-2xl h-full group overflow-hidden"
+                    style={{
+                      background: "linear-gradient(160deg,#1a0600,#2d0d00,#1a0600)",
+                      border: "2px solid #ff6a00",
+                      boxShadow: "0 0 18px #ff440066, 0 0 40px #ff220033",
+                    }}>
+                    <div className="p-6 flex flex-col items-center text-center gap-4">
+                      <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-red-700 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform"
+                        style={{ boxShadow: "0 0 20px #ff440088" }}>
+                        {f.icon}
+                        {["🔥","✦","🔥"].map((e, i) => (
+                          <span key={i} className="ember absolute text-xs pointer-events-none"
+                            style={{
+                              bottom: "90%", left: `${20 + i * 25}%`,
+                              "--dur": `${1.2 + i * 0.4}s`,
+                              "--delay": `${i * 0.3}s`,
+                              "--drift": `${(i - 1) * 14}px`,
+                            } as any} />
+                        ))}
+                      </div>
+                      <h3 className="text-lg font-bold fire-text">{f.title}</h3>
+                      <p className="text-sm text-orange-200">{f.desc}</p>
                     </div>
-                    <h3 className="text-lg font-bold text-gray-800">{f.title}</h3>
-                    <p className="text-sm text-muted-foreground">{f.desc}</p>
-                  </CardContent>
-                </Card>
+                  </div>
+                ) : (
+                  <Card className={`hover-elevate cursor-pointer border-2 ${f.border} transition-all h-full group`}>
+                    <CardContent className="p-6 flex flex-col items-center text-center gap-4">
+                      <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${f.gradient} flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform`}>
+                        {f.icon}
+                      </div>
+                      <h3 className="text-lg font-bold text-gray-800">{f.title}</h3>
+                      <p className="text-sm text-muted-foreground">{f.desc}</p>
+                    </CardContent>
+                  </Card>
+                )}
               </Link>
             ))}
           </div>

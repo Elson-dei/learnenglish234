@@ -11,6 +11,7 @@ import Certificate from "@/pages/certificate";
 import ToeflSimulation from "@/pages/toefl";
 import Grammar from "@/pages/grammar";
 import BookPage from "@/pages/book";
+import Cinema from "@/pages/cinema";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ function Router() {
       <Route path="/toefl" component={ToeflSimulation} />
       <Route path="/grammar" component={Grammar} />
       <Route path="/book" component={BookPage} />
+      <Route path="/cinema" component={Cinema} />
       <Route path="/certificate/:type" component={Certificate} />
       <Route component={NotFound} />
     </Switch>
