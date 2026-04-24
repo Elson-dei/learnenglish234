@@ -1,2 +1,6 @@
 export * from "./generated/api";
-export * from "./generated/types";
+export type { HealthStatus } from "./generated/types/healthStatus";
+export type { OpenaiConversation } from "./generated/types/openaiConversation";
+export type { OpenaiConversationWithMessages } from "./generated/types/openaiConversationWithMessages";
+export type { OpenaiError } from "./generated/types/openaiError";
+export type { OpenaiMessage } from "./generated/types/openaiMessage";
