@@ -1,165 +1,181 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { useState } from "react";
-import { Play, ExternalLink, Star, Users, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Play, ExternalLink, Star, X, Film } from "lucide-react";
 
-const EMBERS = Array.from({ length: 22 }, (_, i) => ({
+const EMBERS = Array.from({ length: 26 }, (_, i) => ({
   id: i,
   left: Math.random() * 100,
-  dur: 1.4 + Math.random() * 1.8,
-  delay: Math.random() * 3,
-  drift: (Math.random() - 0.5) * 40,
-  size: 10 + Math.random() * 10,
+  dur: 1.6 + Math.random() * 2.2,
+  delay: Math.random() * 4,
+  drift: (Math.random() - 0.5) * 50,
+  big: i % 5 === 0,
 }));
 
-const MOVIES = [
+type Movie = {
+  id: number;
+  title: string;
+  year: number;
+  genre: string[];
+  rating: number;
+  desc: string;
+  poster: string;
+  backdrop: string;
+  cast: { name: string; role: string }[];
+  trailer: string;
+  imdb: string;
+};
+
+const MOVIES: Movie[] = [
   {
     id: 1,
-    title: "Crash Landing on You",
-    year: 2019,
-    genre: ["Romance", "Drama"],
-    rating: 9.2,
-    color: "from-sky-800 to-blue-900",
-    accent: "#38bdf8",
-    emoji: "🪂",
-    desc: "A South Korean heiress crash-lands in North Korea and falls in love with an army officer who risks everything to protect her.",
+    title: "The Dark Knight",
+    year: 2008,
+    genre: ["Action", "Crime", "Thriller"],
+    rating: 9.0,
+    desc: "When the Joker emerges from his mysterious past, he wreaks havoc and chaos on the people of Gotham. Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+    poster: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    backdrop: "#1a1a2e",
     cast: [
-      { name: "Son Ye-jin", role: "Yoon Se-ri" },
-      { name: "Hyun Bin", role: "Ri Jeong-hyeok" },
-      { name: "Seo Ji-hye", role: "Seo Dan" },
-      { name: "Kim Jung-hyun", role: "Gu Seung-jun" },
+      { name: "Christian Bale", role: "Bruce Wayne / Batman" },
+      { name: "Heath Ledger", role: "The Joker" },
+      { name: "Aaron Eckhart", role: "Harvey Dent" },
+      { name: "Maggie Gyllenhaal", role: "Rachel Dawes" },
     ],
-    trailer: "https://www.youtube.com/watch?v=SQCS2mJqyrU",
-    watch: "https://kisskh.me/Drama/Crash-Landing-on-You?id=2",
+    trailer: "https://www.youtube.com/watch?v=EXeTwQWrcwY",
+    imdb: "https://www.imdb.com/title/tt0468569/",
   },
   {
     id: 2,
-    title: "Goblin: The Lonely and Great God",
-    year: 2016,
-    genre: ["Fantasy", "Romance"],
-    rating: 9.5,
-    color: "from-violet-900 to-purple-950",
-    accent: "#a78bfa",
-    emoji: "🕯️",
-    desc: "An immortal goblin needs a human bride to end his eternal life. He meets a girl who claims to be his destined bride and changes everything.",
+    title: "Inception",
+    year: 2010,
+    genre: ["Sci-Fi", "Thriller", "Action"],
+    rating: 8.8,
+    desc: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+    poster: "https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
+    backdrop: "#0d1b2a",
     cast: [
-      { name: "Gong Yoo", role: "Kim Shin (Goblin)" },
-      { name: "Kim Go-eun", role: "Ji Eun-tak" },
-      { name: "Lee Dong-wook", role: "Wang Yeo (Grim Reaper)" },
-      { name: "Yoo In-na", role: "Kim Sun" },
+      { name: "Leonardo DiCaprio", role: "Dom Cobb" },
+      { name: "Joseph Gordon-Levitt", role: "Arthur" },
+      { name: "Elliot Page", role: "Ariadne" },
+      { name: "Tom Hardy", role: "Eames" },
     ],
-    trailer: "https://www.youtube.com/watch?v=nHMhYHKO2AU",
-    watch: "https://kisskh.me/Drama/Goblin?id=5",
+    trailer: "https://www.youtube.com/watch?v=YoHD9XEInc0",
+    imdb: "https://www.imdb.com/title/tt1375666/",
   },
   {
     id: 3,
-    title: "Descendants of the Sun",
-    year: 2016,
-    genre: ["Romance", "Action"],
-    rating: 8.8,
-    color: "from-emerald-800 to-teal-900",
-    accent: "#34d399",
-    emoji: "🪖",
-    desc: "A special forces captain and a surgeon fall in love in a war zone, struggling with duty, danger, and the distance between them.",
+    title: "Interstellar",
+    year: 2014,
+    genre: ["Sci-Fi", "Drama", "Adventure"],
+    rating: 8.7,
+    desc: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival. One of the most visually stunning films ever made.",
+    poster: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+    backdrop: "#0a0a1a",
     cast: [
-      { name: "Song Joong-ki", role: "Yoo Si-jin" },
-      { name: "Song Hye-kyo", role: "Kang Mo-yeon" },
-      { name: "Jin Goo", role: "Seo Dae-young" },
-      { name: "Kim Ji-won", role: "Yoon Myeong-joo" },
+      { name: "Matthew McConaughey", role: "Cooper" },
+      { name: "Anne Hathaway", role: "Brand" },
+      { name: "Jessica Chastain", role: "Murph" },
+      { name: "Michael Caine", role: "Prof. Brand" },
     ],
-    trailer: "https://www.youtube.com/results?search_query=Descendants+of+the+Sun+official+trailer",
-    watch: "https://kisskh.me/Drama/Descendants-of-the-Sun?id=1",
+    trailer: "https://www.youtube.com/watch?v=zSWdZVtXT7E",
+    imdb: "https://www.imdb.com/title/tt0816692/",
   },
   {
     id: 4,
-    title: "My Love from the Star",
-    year: 2013,
-    genre: ["Romance", "Sci-Fi"],
-    rating: 9.0,
-    color: "from-amber-800 to-yellow-900",
-    accent: "#fbbf24",
-    emoji: "⭐",
-    desc: "An alien who arrived on Earth 400 years ago falls in love with a top Hallyu actress just three months before he must leave for good.",
+    title: "Avengers: Endgame",
+    year: 2019,
+    genre: ["Action", "Sci-Fi", "Adventure"],
+    rating: 8.4,
+    desc: "After Thanos wipes out half of all life in the universe, the remaining Avengers must reassemble for one final mission to undo his actions and restore order.",
+    poster: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+    backdrop: "#1a0a1a",
     cast: [
-      { name: "Kim Soo-hyun", role: "Do Min-joon" },
-      { name: "Jun Ji-hyun", role: "Cheon Song-yi" },
-      { name: "Park Hae-jin", role: "Lee Hwi-kyung" },
-      { name: "Yoo In-na", role: "Yoo Se-mi" },
+      { name: "Robert Downey Jr.", role: "Tony Stark / Iron Man" },
+      { name: "Chris Evans", role: "Steve Rogers / Cap. America" },
+      { name: "Mark Ruffalo", role: "Bruce Banner / Hulk" },
+      { name: "Scarlett Johansson", role: "Natasha Romanoff" },
     ],
-    trailer: "https://www.youtube.com/results?search_query=My+Love+from+the+Star+official+trailer",
-    watch: "https://kisskh.me/Drama/My-Love-From-the-Star?id=13",
+    trailer: "https://www.youtube.com/watch?v=TcMBFSGVi1c",
+    imdb: "https://www.imdb.com/title/tt4154796/",
   },
   {
     id: 5,
-    title: "Vincenzo",
-    year: 2021,
-    genre: ["Crime", "Dark Comedy"],
-    rating: 9.1,
-    color: "from-rose-900 to-red-950",
-    accent: "#fb7185",
-    emoji: "🕴️",
-    desc: "An Italian-Korean mafia lawyer returns to Korea and teams up with a tenacious lawyer to fight a corrupt conglomerate — with unorthodox methods.",
+    title: "The Shawshank Redemption",
+    year: 1994,
+    genre: ["Drama", "Crime"],
+    rating: 9.3,
+    desc: "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency. The greatest movie ever made according to IMDB.",
+    poster: "https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg",
+    backdrop: "#1a1206",
     cast: [
-      { name: "Song Joong-ki", role: "Vincenzo Cassano" },
-      { name: "Jeon Yeo-been", role: "Hong Cha-young" },
-      { name: "Ok Taec-yeon", role: "Jang Han-seok" },
-      { name: "Kim Yeo-jin", role: "Choi Myung-hee" },
+      { name: "Tim Robbins", role: "Andy Dufresne" },
+      { name: "Morgan Freeman", role: "Ellis Boyd 'Red' Redding" },
+      { name: "Bob Gunton", role: "Warden Norton" },
+      { name: "William Sadler", role: "Heywood" },
     ],
-    trailer: "https://www.youtube.com/results?search_query=Vincenzo+2021+official+trailer",
-    watch: "https://kisskh.me/Drama/Vincenzo?id=47",
+    trailer: "https://www.youtube.com/watch?v=6hB3S9bIaco",
+    imdb: "https://www.imdb.com/title/tt0111161/",
   },
   {
     id: 6,
-    title: "It's Okay to Not Be Okay",
-    year: 2020,
-    genre: ["Romance", "Psychological"],
-    rating: 9.3,
-    color: "from-fuchsia-900 to-pink-950",
-    accent: "#e879f9",
-    emoji: "🦋",
-    desc: "A psychiatric ward worker and a bestselling children's book author with antisocial personality disorder heal each other's emotional wounds.",
+    title: "Titanic",
+    year: 1997,
+    genre: ["Romance", "Drama", "Disaster"],
+    rating: 7.9,
+    desc: "A seventeen-year-old aristocrat falls in love with a kind but poor artist aboard the luxurious, ill-fated R.M.S. Titanic.",
+    poster: "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+    backdrop: "#0a1a2a",
     cast: [
-      { name: "Kim Soo-hyun", role: "Moon Gang-tae" },
-      { name: "Seo Ye-ji", role: "Ko Moon-young" },
-      { name: "Oh Jung-se", role: "Moon Sang-tae" },
-      { name: "Park Gyu-young", role: "Nam Ju-ri" },
+      { name: "Leonardo DiCaprio", role: "Jack Dawson" },
+      { name: "Kate Winslet", role: "Rose DeWitt Bukater" },
+      { name: "Billy Zane", role: "Cal Hockley" },
+      { name: "Kathy Bates", role: "Molly Brown" },
     ],
-    trailer: "https://www.youtube.com/results?search_query=It's+Okay+to+Not+Be+Okay+official+trailer",
-    watch: "https://kisskh.me/Drama/Its-Okay-to-Not-Be-Okay?id=33",
+    trailer: "https://www.youtube.com/watch?v=2e-eXJ6HgkQ",
+    imdb: "https://www.imdb.com/title/tt0120338/",
   },
   {
     id: 7,
-    title: "Squid Game",
-    year: 2021,
-    genre: ["Thriller", "Survival"],
-    rating: 9.0,
-    color: "from-green-900 to-emerald-950",
-    accent: "#4ade80",
-    emoji: "🦑",
-    desc: "456 people in financial despair accept an invitation to play children's games for a ₩45.6 billion prize — but losing means death.",
+    title: "The Godfather",
+    year: 1972,
+    genre: ["Crime", "Drama"],
+    rating: 9.2,
+    desc: "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son. A cinematic masterpiece.",
+    poster: "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsLlegkAozFdb.jpg",
+    backdrop: "#120a06",
     cast: [
-      { name: "Lee Jung-jae", role: "Seong Gi-hun (456)" },
-      { name: "Park Hae-soo", role: "Cho Sang-woo (218)" },
-      { name: "Wi Ha-joon", role: "Hwang Jun-ho" },
-      { name: "HoYeon Jung", role: "Kang Sae-byeok (067)" },
+      { name: "Marlon Brando", role: "Don Vito Corleone" },
+      { name: "Al Pacino", role: "Michael Corleone" },
+      { name: "James Caan", role: "Sonny Corleone" },
+      { name: "Diane Keaton", role: "Kay Adams" },
     ],
-    trailer: "https://www.youtube.com/watch?v=oqxAJKy0ii4",
-    watch: "https://kisskh.me/Drama/Squid-Game?id=53",
+    trailer: "https://www.youtube.com/watch?v=sY1S34973zA",
+    imdb: "https://www.imdb.com/title/tt0068646/",
   },
 ];
 
 export default function Cinema() {
   const [active, setActive] = useState<number | null>(null);
+  const [imgErrors, setImgErrors] = useState<Set<number>>(new Set());
   const movie = MOVIES.find((m) => m.id === active) ?? null;
 
+  function handleImgError(id: number) {
+    setImgErrors((prev) => new Set(prev).add(id));
+  }
+
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#0a0a0a" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "#080808" }}>
       <Navbar />
 
-      {/* ── Fire Hero ────────────────────────────────── */}
-      <section className="relative overflow-hidden py-20 px-4" style={{ background: "linear-gradient(180deg,#0a0a0a 0%,#1a0500 60%,#2d0a00 100%)" }}>
-        {/* Ember particles */}
+      {/* ── Fire Hero ─────────────────────────── */}
+      <section
+        className="relative overflow-hidden py-24 px-4"
+        style={{
+          background:
+            "linear-gradient(180deg,#080808 0%,#1c0800 55%,#2e0e00 100%)",
+        }}
+      >
         {EMBERS.map((e) => (
           <span
             key={e.id}
@@ -167,145 +183,239 @@ export default function Cinema() {
             style={{
               left: `${e.left}%`,
               bottom: 0,
-              fontSize: `${e.size}px`,
+              fontSize: e.big ? "18px" : "11px",
               animation: `ember-float ${e.dur}s ${e.delay}s ease-out infinite`,
               "--drift": `${e.drift}px`,
               "--dur": `${e.dur}s`,
               "--delay": `${e.delay}s`,
-            } as any}
+            } as React.CSSProperties & Record<string, string>}
           >
-            {e.id % 3 === 0 ? "🔥" : e.id % 3 === 1 ? "✦" : "·"}
+            {e.id % 4 === 0 ? "🔥" : e.id % 4 === 1 ? "✦" : e.id % 4 === 2 ? "·" : "★"}
           </span>
         ))}
-
-        {/* Flame bar */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none"
-          style={{ background: "linear-gradient(0deg,#ff4500cc 0%,transparent 100%)" }} />
-
+        <div
+          className="absolute bottom-0 left-0 right-0 h-20 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(0deg,#ff4500bb 0%,transparent 100%)",
+          }}
+        />
         <div className="relative z-10 text-center max-w-3xl mx-auto">
-          <p className="text-orange-400 font-semibold tracking-widest uppercase text-sm mb-4">🔥 Now Streaming</p>
-          <h1 className="fire-text text-5xl md:text-7xl font-extrabold tracking-tight mb-4">
+          <div className="inline-flex items-center gap-2 text-orange-400 font-bold tracking-widest uppercase text-sm mb-5">
+            <Film size={16} /> Hollywood Classics &amp; Blockbusters
+          </div>
+          <h1
+            className="fire-text text-5xl md:text-7xl font-extrabold tracking-tight mb-4"
+            style={{ fontFamily: "'Nunito', sans-serif" }}
+          >
             Cineplexx
           </h1>
-          <p className="text-orange-200 text-lg md:text-xl opacity-80">
-            7 top Korean dramas &amp; series — watch trailers &amp; stream directly on KissKH
+          <p className="text-orange-100 text-lg md:text-xl opacity-75 max-w-xl mx-auto">
+            7 iconic English films — watch the trailer and explore the full cast
           </p>
         </div>
       </section>
 
-      {/* ── Movies Grid ──────────────────────────────── */}
-      <main className="flex-1 px-4 py-12" style={{ background: "#0a0a0a" }}>
-        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {/* ── Movie Grid ────────────────────────── */}
+      <main className="flex-1 px-4 py-14" style={{ background: "#080808" }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-5">
           {MOVIES.map((m) => (
             <div
               key={m.id}
-              className="rounded-2xl overflow-hidden cursor-pointer group transition-all duration-300 hover:scale-[1.02]"
-              style={{
-                background: "linear-gradient(160deg,#111,#1a1a1a)",
-                border: `1.5px solid ${m.accent}44`,
-                boxShadow: `0 0 0 0 ${m.accent}00`,
-                transition: "box-shadow .3s,transform .3s",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.boxShadow = `0 0 28px ${m.accent}55, 0 0 60px ${m.accent}22`)}
-              onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "none")}
               onClick={() => setActive(m.id)}
+              className="rounded-2xl overflow-hidden cursor-pointer group"
+              style={{
+                background: "#111",
+                border: "1.5px solid #333",
+                transition: "transform .25s, box-shadow .25s, border-color .25s",
+              }}
+              onMouseEnter={(el) => {
+                el.currentTarget.style.transform = "translateY(-6px) scale(1.02)";
+                el.currentTarget.style.boxShadow = "0 20px 50px rgba(255,80,0,0.3)";
+                el.currentTarget.style.borderColor = "#ff6a00";
+              }}
+              onMouseLeave={(el) => {
+                el.currentTarget.style.transform = "";
+                el.currentTarget.style.boxShadow = "";
+                el.currentTarget.style.borderColor = "#333";
+              }}
             >
-              {/* Poster gradient */}
-              <div className={`h-44 bg-gradient-to-br ${m.color} flex flex-col items-center justify-center relative overflow-hidden`}>
-                <span className="text-6xl mb-1" style={{ animation: "fire-flicker 3s ease-in-out infinite" }}>{m.emoji}</span>
-                <div className="absolute bottom-0 left-0 right-0 h-12"
-                  style={{ background: "linear-gradient(0deg,#111,transparent)" }} />
-                <div className="absolute top-2 right-2 flex gap-1">
-                  {m.genre.map((g) => (
-                    <span key={g} className="text-xs font-bold px-2 py-0.5 rounded-full"
-                      style={{ background: `${m.accent}33`, color: m.accent }}>
-                      {g}
-                    </span>
-                  ))}
+              {/* Poster */}
+              <div className="relative overflow-hidden" style={{ aspectRatio: "2/3" }}>
+                {imgErrors.has(m.id) ? (
+                  <div
+                    className="w-full h-full flex flex-col items-center justify-center"
+                    style={{ background: m.backdrop }}
+                  >
+                    <Film size={40} className="text-orange-400 mb-2" />
+                    <span className="text-white text-xs font-bold text-center px-2">{m.title}</span>
+                  </div>
+                ) : (
+                  <img
+                    src={m.poster}
+                    alt={m.title}
+                    className="w-full h-full object-cover"
+                    onError={() => handleImgError(m.id)}
+                  />
+                )}
+                {/* Overlay on hover */}
+                <div
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 opacity-0 group-hover:opacity-100"
+                  style={{
+                    background: "rgba(0,0,0,0.75)",
+                    transition: "opacity .25s",
+                  }}
+                >
+                  <div className="w-14 h-14 rounded-full flex items-center justify-center"
+                    style={{ background: "#ff4500", boxShadow: "0 0 24px #ff450088" }}>
+                    <Play size={24} className="text-white ml-1" />
+                  </div>
+                  <span className="text-white text-sm font-bold">View Details</span>
+                </div>
+                {/* Rating badge */}
+                <div
+                  className="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold"
+                  style={{ background: "rgba(0,0,0,0.85)", color: "#fbbf24" }}
+                >
+                  <Star size={10} fill="#fbbf24" />
+                  {m.rating}
                 </div>
               </div>
 
-              <div className="p-4">
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <h2 className="text-white font-bold text-base leading-tight">{m.title}</h2>
-                  <div className="flex items-center gap-1 shrink-0">
-                    <Star size={12} style={{ color: "#fbbf24", fill: "#fbbf24" }} />
-                    <span className="text-xs font-bold text-yellow-400">{m.rating}</span>
-                  </div>
-                </div>
-                <p className="text-xs text-gray-400 mb-3 line-clamp-2">{m.desc}</p>
-
-                <div className="flex gap-2">
-                  <Button size="sm" className="flex-1 text-xs gap-1"
-                    style={{ background: m.accent, color: "#000", fontWeight: 700 }}
-                    onClick={(e) => { e.stopPropagation(); window.open(m.trailer, "_blank"); }}>
-                    <Play size={12} /> Trailer
-                  </Button>
-                  <Button size="sm" variant="outline" className="flex-1 text-xs gap-1"
-                    style={{ borderColor: m.accent, color: m.accent }}
-                    onClick={(e) => { e.stopPropagation(); window.open(m.watch, "_blank"); }}>
-                    <ExternalLink size={12} /> KissKH
-                  </Button>
-                </div>
+              {/* Info */}
+              <div className="p-3">
+                <h2 className="text-white font-bold text-sm leading-tight mb-1 line-clamp-2">{m.title}</h2>
+                <p className="text-gray-500 text-xs">{m.year} · {m.genre[0]}</p>
               </div>
             </div>
           ))}
         </div>
       </main>
 
-      {/* ── Movie Detail Modal ────────────────────────── */}
+      {/* ── Detail Modal ──────────────────────── */}
       {movie && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: "rgba(0,0,0,0.88)" }}
-          onClick={() => setActive(null)}>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ background: "rgba(0,0,0,0.92)" }}
+          onClick={() => setActive(null)}
+        >
           <div
-            className="relative w-full max-w-xl rounded-3xl overflow-hidden"
-            style={{ background: "#111", border: `2px solid ${movie.accent}66`, boxShadow: `0 0 60px ${movie.accent}44` }}
+            className="relative w-full max-w-2xl rounded-3xl overflow-hidden"
+            style={{
+              background: "#111",
+              border: "2px solid #ff4500aa",
+              boxShadow: "0 0 80px #ff450055, 0 0 160px #ff220022",
+              maxHeight: "90vh",
+              overflowY: "auto",
+            }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header */}
-            <div className={`bg-gradient-to-br ${movie.color} p-8 flex flex-col items-center text-center relative`}>
-              <button className="absolute top-4 right-4 text-white opacity-60 hover:opacity-100"
-                onClick={() => setActive(null)}>
-                <X size={22} />
-              </button>
-              <span className="text-7xl mb-3">{movie.emoji}</span>
-              <h2 className="text-white text-2xl font-extrabold">{movie.title}</h2>
-              <p className="text-sm mt-1" style={{ color: movie.accent }}>{movie.year} · {movie.genre.join(" / ")}</p>
-            </div>
+            {/* Close */}
+            <button
+              className="absolute top-4 right-4 z-10 text-white opacity-60 hover:opacity-100 bg-black/40 rounded-full p-1"
+              onClick={() => setActive(null)}
+            >
+              <X size={22} />
+            </button>
 
-            <div className="p-6">
-              <p className="text-gray-300 text-sm mb-5 leading-relaxed">{movie.desc}</p>
-
-              {/* Cast */}
-              <div className="mb-5">
-                <div className="flex items-center gap-2 mb-3">
-                  <Users size={15} style={{ color: movie.accent }} />
-                  <span className="text-xs font-bold uppercase tracking-widest" style={{ color: movie.accent }}>Cast</span>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  {movie.cast.map((c) => (
-                    <div key={c.name} className="rounded-xl p-3" style={{ background: `${movie.accent}11`, border: `1px solid ${movie.accent}33` }}>
-                      <p className="text-white text-sm font-bold leading-tight">{c.name}</p>
-                      <p className="text-xs mt-0.5" style={{ color: movie.accent }}>{c.role}</p>
-                    </div>
-                  ))}
-                </div>
+            {/* Top: poster + info */}
+            <div className="flex gap-0">
+              {/* Poster col */}
+              <div className="w-40 shrink-0">
+                {imgErrors.has(movie.id) ? (
+                  <div
+                    className="w-full h-full min-h-[240px] flex items-center justify-center"
+                    style={{ background: movie.backdrop }}
+                  >
+                    <Film size={36} className="text-orange-400" />
+                  </div>
+                ) : (
+                  <img
+                    src={movie.poster}
+                    alt={movie.title}
+                    className="w-full h-full object-cover"
+                    style={{ minHeight: 240 }}
+                    onError={() => handleImgError(movie.id)}
+                  />
+                )}
               </div>
 
-              {/* Action buttons */}
+              {/* Info col */}
+              <div
+                className="flex-1 p-6"
+                style={{
+                  background: `linear-gradient(135deg, ${movie.backdrop}cc, #111)`,
+                }}
+              >
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {movie.genre.map((g) => (
+                    <span
+                      key={g}
+                      className="text-xs font-bold px-2 py-0.5 rounded-full"
+                      style={{ background: "#ff450033", color: "#ff8844" }}
+                    >
+                      {g}
+                    </span>
+                  ))}
+                </div>
+                <h2 className="text-white text-2xl font-extrabold leading-tight mb-1">{movie.title}</h2>
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="text-gray-400 text-sm">{movie.year}</span>
+                  <span className="flex items-center gap-1 text-yellow-400 font-bold text-sm">
+                    <Star size={13} fill="#fbbf24" /> {movie.rating} / 10
+                  </span>
+                </div>
+                <p className="text-gray-300 text-sm leading-relaxed">{movie.desc}</p>
+              </div>
+            </div>
+
+            {/* Cast */}
+            <div className="p-6 pt-4">
+              <h3
+                className="text-xs font-bold uppercase tracking-widest mb-3"
+                style={{ color: "#ff8844" }}
+              >
+                Cast
+              </h3>
+              <div className="grid grid-cols-2 gap-2 mb-5">
+                {movie.cast.map((c) => (
+                  <div
+                    key={c.name}
+                    className="rounded-xl p-3"
+                    style={{
+                      background: "#1a1a1a",
+                      border: "1px solid #2a2a2a",
+                    }}
+                  >
+                    <p className="text-white text-sm font-bold leading-tight">{c.name}</p>
+                    <p className="text-xs mt-0.5" style={{ color: "#ff8844" }}>
+                      {c.role}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Buttons */}
               <div className="flex gap-3">
                 <a href={movie.trailer} target="_blank" rel="noopener noreferrer" className="flex-1">
-                  <Button className="w-full gap-2 font-bold"
-                    style={{ background: movie.accent, color: "#000" }}>
+                  <button
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm transition-all hover:opacity-90 active:scale-95"
+                    style={{ background: "#ff4500", color: "#fff" }}
+                  >
                     <Play size={16} /> Watch Trailer
-                  </Button>
+                  </button>
                 </a>
-                <a href={movie.watch} target="_blank" rel="noopener noreferrer" className="flex-1">
-                  <Button variant="outline" className="w-full gap-2 font-bold"
-                    style={{ borderColor: movie.accent, color: movie.accent }}>
-                    <ExternalLink size={16} /> Watch on KissKH
-                  </Button>
+                <a href={movie.imdb} target="_blank" rel="noopener noreferrer" className="flex-1">
+                  <button
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm transition-all hover:opacity-90 active:scale-95"
+                    style={{
+                      background: "transparent",
+                      color: "#f5c518",
+                      border: "2px solid #f5c518",
+                    }}
+                  >
+                    <ExternalLink size={16} /> IMDb Page
+                  </button>
                 </a>
               </div>
             </div>
