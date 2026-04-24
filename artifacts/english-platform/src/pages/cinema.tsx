@@ -43,7 +43,7 @@ const MOVIES: Movie[] = [
       { name: "Maggie Gyllenhaal", role: "Rachel Dawes" },
     ],
     trailer: "https://www.youtube.com/watch?v=EXeTwQWrcwY",
-    sflix: "https://sflix.to/search/The+Dark+Knight",
+    sflix: "https://www.google.com/search?q=watch+The+Dark+Knight+2008+full+movie+free+online",
   },
   {
     id: 2,
@@ -61,7 +61,7 @@ const MOVIES: Movie[] = [
       { name: "Tom Hardy", role: "Eames" },
     ],
     trailer: "https://www.youtube.com/watch?v=YoHD9XEInc0",
-    sflix: "https://sflix.to/search/Inception",
+    sflix: "https://www.google.com/search?q=watch+Inception+2010+full+movie+free+online",
   },
   {
     id: 3,
@@ -79,7 +79,7 @@ const MOVIES: Movie[] = [
       { name: "Michael Caine", role: "Prof. Brand" },
     ],
     trailer: "https://www.youtube.com/watch?v=zSWdZVtXT7E",
-    sflix: "https://sflix.to/search/Interstellar",
+    sflix: "https://www.google.com/search?q=watch+Interstellar+2014+full+movie+free+online",
   },
   {
     id: 4,
@@ -97,7 +97,7 @@ const MOVIES: Movie[] = [
       { name: "Scarlett Johansson", role: "Natasha Romanoff" },
     ],
     trailer: "https://www.youtube.com/watch?v=TcMBFSGVi1c",
-    sflix: "https://sflix.to/search/Avengers+Endgame",
+    sflix: "https://www.google.com/search?q=watch+Avengers+Endgame+2019+full+movie+free+online",
   },
   {
     id: 5,
@@ -115,7 +115,7 @@ const MOVIES: Movie[] = [
       { name: "William Sadler", role: "Heywood" },
     ],
     trailer: "https://www.youtube.com/watch?v=6hB3S9bIaco",
-    sflix: "https://sflix.to/search/Shawshank+Redemption",
+    sflix: "https://www.google.com/search?q=watch+Shawshank+Redemption+full+movie+free+online",
   },
   {
     id: 6,
@@ -133,7 +133,7 @@ const MOVIES: Movie[] = [
       { name: "Kathy Bates", role: "Molly Brown" },
     ],
     trailer: "https://www.youtube.com/watch?v=2e-eXJ6HgkQ",
-    sflix: "https://sflix.to/search/Titanic",
+    sflix: "https://www.google.com/search?q=watch+Titanic+1997+full+movie+free+online",
   },
   {
     id: 7,
@@ -151,7 +151,7 @@ const MOVIES: Movie[] = [
       { name: "Diane Keaton", role: "Kay Adams" },
     ],
     trailer: "https://www.youtube.com/watch?v=sY1S34973zA",
-    sflix: "https://sflix.to/search/The+Godfather",
+    sflix: "https://www.google.com/search?q=watch+The+Godfather+1972+full+movie+free+online",
   },
 ];
 
@@ -414,7 +414,7 @@ export default function Cinema() {
                       border: "2px solid #4ade80",
                     }}
                   >
-                    <ExternalLink size={16} /> Watch Free on SFlix
+                    <ExternalLink size={16} /> Watch Free Online
                   </button>
                 </a>
               </div>
